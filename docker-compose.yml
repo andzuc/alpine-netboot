@@ -17,18 +17,6 @@ networks:
       config:
         - subnet: ${VNET:-192.168.101.0/24}
 services:
-  pxe-ipxe:
-    build:
-      context: ipxe
-      args:
-        - ALPINE_BASE_VERSION=3.20
-    container_name: pxe-ipxe
-    environment:
-      PXE_VOLUME: "/pxe"
-    volumes:
-      - netboot-data:/pxe
-    network_mode: none
-    restart: "no"
   pxe-ansible:
     build:
       context: ansible
@@ -52,8 +40,6 @@ services:
       start_period: 10s
   pxe-dnsmasq:
     depends_on:
-      pxe-ipxe:
-        condition: service_completed_successfully
       pxe-ansible:
         condition: service_healthy
     build:

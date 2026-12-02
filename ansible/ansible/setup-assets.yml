@@ -1,0 +1,11 @@
+- name: Copia e scarica asset necessari per Alpine PXE
+  hosts: controller
+  gather_facts: false
+
+  tasks:
+    - name: Copia firmware iPXE
+      ansible.builtin.copy:
+        src: "files/ipxe/bin/undionly.kpxe"
+        dest: "{{ pxe_volume }}"
+        mode: '0644'
+      become: true
